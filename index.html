@@ -1,0 +1,1345 @@
+<!doctype html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>FIT 触式橄榄球规则 5th Edition 中文版</title>
+        <style>
+            :root {
+                color-scheme: light;
+                --ink: #19171a;
+                --muted: #667085;
+                --line: #d9dde5;
+                --soft: #f6f8fb;
+                --accent: #263f86;
+                --accent-2: #bd1d2c;
+                --warn: #bd1d2c;
+                --bg: #f3f5f8;
+                --paper: #ffffff;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                font-family:
+                    -apple-system, BlinkMacSystemFont, "Segoe UI",
+                    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+                    sans-serif;
+                line-height: 1.72;
+                color: var(--ink);
+                background: var(--bg);
+            }
+
+            header {
+                position: relative;
+                overflow: hidden;
+                padding: 56px 24px 44px;
+                color: #ffffff;
+                background:
+                    linear-gradient(132deg, transparent 0 44%, rgba(189, 29, 44, 0.92) 44% 49%, transparent 49%),
+                    linear-gradient(135deg, #263f86 0%, #20356f 58%, #18264f 100%);
+            }
+
+            header::after {
+                content: "";
+                position: absolute;
+                right: -90px;
+                top: -120px;
+                width: 360px;
+                height: 360px;
+                transform: rotate(45deg);
+                border: 28px solid rgba(255, 255, 255, 0.16);
+                border-left-color: transparent;
+                border-bottom-color: transparent;
+            }
+
+            .hero-inner {
+                position: relative;
+                z-index: 1;
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
+                gap: 36px;
+                align-items: center;
+                max-width: 1220px;
+                margin: 0 auto;
+            }
+
+            .hero-copy {
+                min-width: 0;
+            }
+
+            .author-card {
+                position: relative;
+                overflow: hidden;
+                border: 1px solid rgba(255, 255, 255, 0.22);
+                border-radius: 18px;
+                background: rgba(255, 255, 255, 0.12);
+                box-shadow: 0 24px 64px rgba(0, 0, 0, 0.24);
+            }
+
+            .author-card img {
+                display: block;
+                width: 100%;
+                aspect-ratio: 4 / 3;
+                object-fit: cover;
+                object-position: 50% 38%;
+            }
+
+            .author-meta {
+                position: static;
+                padding: 12px 16px 14px;
+                border-top: 1px solid rgba(255, 255, 255, 0.16);
+                background: rgba(7, 9, 18, 0.28);
+            }
+
+            .author-meta span {
+                display: block;
+                color: rgba(255, 255, 255, 0.62);
+                font-size: 10px;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+            }
+
+            .author-meta strong {
+                display: block;
+                margin-top: 2px;
+                color: #ffffff;
+                font-size: 17px;
+            }
+
+            main {
+                display: grid;
+                grid-template-columns: minmax(230px, 290px) minmax(0, 1fr);
+                gap: 28px;
+                max-width: 1220px;
+                margin: 0 auto;
+                padding: 30px 24px 80px;
+            }
+
+            nav {
+                position: sticky;
+                top: 18px;
+                align-self: start;
+                max-height: calc(100dvh - 36px);
+                overflow: auto;
+                padding: 18px 16px;
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                border-top: 4px solid var(--accent);
+                background: var(--paper);
+                box-shadow: 0 18px 44px rgba(24, 38, 79, 0.08);
+            }
+
+            nav a {
+                display: block;
+                padding: 7px 8px;
+                border-radius: 6px;
+                color: var(--accent);
+                text-decoration: none;
+                font-size: 14px;
+                line-height: 1.35;
+            }
+
+            nav a:hover {
+                background: #eef2fb;
+                color: #18264f;
+            }
+
+            nav strong {
+                display: block;
+                margin: 0 8px 10px;
+                color: #18264f;
+                font-size: 13px;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+            }
+
+            h1,
+            h2,
+            h3 {
+                line-height: 1.28;
+                margin: 0;
+            }
+
+            h1 {
+                max-width: 860px;
+                font-size: clamp(34px, 5vw, 62px);
+                font-weight: 800;
+                letter-spacing: 0;
+            }
+
+            h2 {
+                margin-top: 36px;
+                padding-top: 20px;
+                border-top: 1px solid var(--line);
+                font-size: 25px;
+                color: #18264f;
+            }
+
+            h3 {
+                margin-top: 28px;
+                font-size: 20px;
+            }
+
+            p {
+                margin: 10px 0;
+            }
+
+            .kicker {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                color: rgba(255, 255, 255, 0.86);
+                font-weight: 700;
+                letter-spacing: 0;
+                margin-bottom: 14px;
+            }
+
+            .kicker::before {
+                content: "";
+                display: inline-block;
+                width: 36px;
+                height: 4px;
+                background: var(--accent-2);
+            }
+
+            .meta {
+                max-width: 760px;
+                color: rgba(255, 255, 255, 0.78);
+                margin-top: 16px;
+                font-size: 17px;
+            }
+
+            .notice {
+                padding: 14px 16px;
+                border-left: 4px solid var(--accent-2);
+                background: #fff5f6;
+                color: #4a1720;
+                margin: 22px 0;
+            }
+
+            .source {
+                padding: 14px 16px;
+                border-left: 4px solid var(--accent);
+                background: #eef2fb;
+                color: #18264f;
+                margin: 22px 0;
+            }
+
+            article {
+                min-width: 0;
+                padding: 4px 0 0;
+            }
+
+            section {
+                scroll-margin-top: 18px;
+            }
+
+            .rule {
+                margin: 12px 0;
+                padding: 15px 18px;
+                border: 1px solid rgba(38, 63, 134, 0.14);
+                border-left: 4px solid rgba(38, 63, 134, 0.32);
+                border-radius: 8px;
+                background: var(--paper);
+                box-shadow: 0 8px 24px rgba(24, 38, 79, 0.045);
+            }
+
+            .rule-id {
+                display: inline-block;
+                min-width: 68px;
+                margin-right: 8px;
+                color: var(--accent);
+                font-weight: 700;
+            }
+
+            .ruling {
+                margin: 10px 0 14px;
+                padding: 12px 14px;
+                border: 1px solid rgba(189, 29, 44, 0.18);
+                border-left: 4px solid var(--accent-2);
+                border-radius: 8px;
+                background: #fff7f8;
+                color: #351a20;
+            }
+
+            .note {
+                margin-top: 10px;
+                color: var(--muted);
+                font-size: 14px;
+            }
+
+            @media (max-width: 860px) {
+                main {
+                    display: block;
+                    padding: 18px 16px 56px;
+                }
+
+                nav {
+                    position: static;
+                    margin-bottom: 24px;
+                    max-height: none;
+                }
+
+                header {
+                    padding: 38px 16px 30px;
+                }
+
+                .hero-inner {
+                    display: block;
+                }
+
+                header::after {
+                    right: -180px;
+                    top: -170px;
+                }
+
+                .author-card {
+                    margin-top: 28px;
+                }
+
+                .rule {
+                    padding: 13px 14px;
+                }
+
+                .rule-id {
+                    display: block;
+                    margin-bottom: 4px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="hero-inner">
+                <div class="hero-copy">
+                    <div class="kicker">FIT Playing Rules · 5th Edition</div>
+                    <h1>FIT 触式橄榄球规则中文版</h1>
+                    <p class="meta">
+                        基于 FIT Playing Rules 5th Edition，覆盖比赛方式与 Rule
+                        1-25。保留官方规则号，中文表达面向裁判场上理解与判罚沟通。
+                    </p>
+                </div>
+                <figure class="author-card">
+                    <img src="assets/lixingjian_author.png" alt="通讯作者李行健" />
+                    <figcaption class="author-meta">
+                        <span>Corresponding Author</span>
+                        <strong>通讯作者：李行健</strong>
+                    </figcaption>
+                </figure>
+            </div>
+        </header>
+
+        <main>
+            <nav aria-label="页面目录">
+                <strong>目录</strong>
+                <a href="#scope">版本与边界</a>
+                <a href="#mode">比赛方式</a>
+                <a href="#rule-1">Rule 1 场地</a>
+                <a href="#rule-2">Rule 2 球员注册</a>
+                <a href="#rule-3">Rule 3 比赛用球</a>
+                <a href="#rule-4">Rule 4 比赛服装</a>
+                <a href="#rule-5">Rule 5 队伍组成</a>
+                <a href="#rule-6">Rule 6 教练与队伍官员</a>
+                <a href="#rule-7">Rule 7 开始与重开</a>
+                <a href="#rule-8">Rule 8 比赛时长</a>
+                <a href="#rule-9">Rule 9 球权</a>
+                <a href="#rule-10">Rule 10 Touch</a>
+                <a href="#rule-11">Rule 11 传球</a>
+                <a href="#rule-12">Rule 12 空中触球</a>
+                <a href="#rule-13">Rule 13 Rollball</a>
+                <a href="#rule-14">Rule 14 达阵</a>
+                <a href="#rule-15">Rule 15 越位</a>
+                <a href="#rule-16">Rule 16 Obstruction</a>
+                <a href="#rule-17">Rule 17 Interchange</a>
+                <a href="#rule-18">Rule 18 Penalty</a>
+                <a href="#rule-19">Rule 19 Advantage</a>
+                <a href="#rule-20">Rule 20 Misconduct</a>
+                <a href="#rule-21">Rule 21 Forced Interchange</a>
+                <a href="#rule-22">Rule 22 Sin Bin</a>
+                <a href="#rule-23">Rule 23 Dismissal</a>
+                <a href="#rule-24">Rule 24 加时</a>
+                <a href="#rule-25">Rule 25 比赛官员</a>
+            </nav>
+
+            <article>
+                <section id="scope">
+                    <h2>版本与边界</h2>
+                    <div class="source">
+                        依据文件：Federation of International Touch,
+                        <em>FIT Playing Rules - 5th Edition</em>。该版本由 FIT
+                        采纳 TFA 8th Edition Playing Rules 作为国际规则基础。
+                    </div>
+                    <div class="notice">
+                        版权说明：原规则书版权归 Touch Football Australia
+                        所有。本页面为非官方中文译写版本，按官方规则号对应整理，供个人学习和术语统一使用。
+                    </div>
+                </section>
+                <section id="mode">
+                    <h2>比赛方式</h2>
+                    <p>
+                        触式橄榄球的目标是：本队尽可能完成达阵，同时阻止对手达阵。进攻方可以通过传球、拨球、递球等方式在本队球员之间转移球权，持球人可以跑动或移动，以争取地域优势并寻找达阵机会。防守方通过
+                        touch 持球人来阻止进攻方推进。
+                    </p>
+                </section>
+
+                <section id="rule-1">
+                    <h2>Rule 1 场地</h2>
+                    <div class="rule">
+                        <span class="rule-id">1.1</span
+                        >标准比赛场地为长方形。从一条达阵线到另一条达阵线长 70
+                        米，不包括达阵区；从一条边线到另一条边线宽 50
+                        米，不包括换人区。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">1.1.1</span
+                        >场地尺寸可以根据赛事条件调整，但调整内容必须写入相关比赛、活动或锦标赛规程。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">1.2</span>场地线建议宽 4
+                        厘米，最窄不得少于 2.5 厘米。场地线应按规则书场地图示
+                        布置。边线应从达阵线继续向外延伸 7
+                        米，与死球线连接，形成达阵区。每个达阵区宽 50 米、深 7
+                        米。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">1.3</span>换人区距离边线不得少于 1
+                        米。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">1.4</span
+                        >半场线与边线交点、达阵线与边线交点，应放置大小合适、颜色明显、材质安全柔软的标志物、标志锥或角旗。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">1.4.1</span
+                        >放在边线与达阵线交点上的标志物、标志锥或角旗，视为在比赛场地内。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">1.4.2</span
+                        >其他标志物或标志锥，视为在比赛场地外。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">1.5</span
+                        >标准比赛表面为草地。也可以使用包括人造草在内的其他表面，但须符合
+                        NTA 批准的标准。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">1.6</span
+                        >比赛场地边界线本身视为出界。当球或持球人触及边线、死球线或越过这些线外的地面时，比赛进入死球。
+                    </div>
+                </section>
+
+                <section id="rule-2">
+                    <h2>Rule 2 球员注册</h2>
+                    <div class="rule">
+                        <span class="rule-id">2.1</span>参赛球员应在 NTA 或 NTA
+                        认可的赛事组织方处完成注册。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">2.2</span
+                        >若队伍派未注册球员上场，该队可能被判其相关比赛弃权。
+                    </div>
+                </section>
+
+                <section id="rule-3">
+                    <h2>Rule 3 比赛用球</h2>
+                    <div class="rule">
+                        <span class="rule-id">3.1</span
+                        >比赛使用椭圆形充气球，球的形状、颜色和尺寸须经 FIT 或
+                        NTA 认可。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">3.2</span
+                        >球的气压应符合制造商建议。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">3.3</span
+                        >如果球的尺寸或形状不再符合 3.1 或
+                        3.2，裁判应立即暂停比赛，让赛事方更换比赛用球或处理问题。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">3.4</span>球不得藏在球员服装下。
+                    </div>
+                </section>
+
+                <section id="rule-4">
+                    <h2>Rule 4 比赛服装</h2>
+                    <div class="rule">
+                        <span class="rule-id">4.1</span
+                        >参赛球员应穿着正确、统一的队伍比赛服。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">4.2</span>比赛服包括上衣、背心或
+                        NTA / 赛事组织方认可的其他上装，以及短裤和 /
+                        或紧身裤、袜子。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">4.3</span
+                        >每名球员的比赛上衣背面必须有唯一号码，号码高度不得小于
+                        16 厘米，并且清晰可见。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">4.3.1</span
+                        >球员号码最多为两位数字。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">4.4</span
+                        >比赛中可以戴帽子或鸭舌帽，但必须安全，并符合 NTA
+                        的相关规定。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">4.5</span
+                        >球员必须穿安全的鞋。沙滩触式橄榄球等变体项目可以另有例外。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">4.6</span
+                        >允许穿轻质皮革或合成材料球鞋，鞋底可为软质模压鞋钉。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">4.6.1</span
+                        >球员和裁判均不得穿带可旋入式鞋钉的鞋。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">4.7</span
+                        >球员不得佩戴可能造成危险的首饰、项链、身份手环 /
+                        手链或类似物品。无法取下的首饰或物品，必须用胶带固定到裁判认可的程度。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">4.8</span
+                        >指甲不得过长或锋利。判断“过长”时，从掌心方向看，指甲不得超过手指肉缘。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">4.9</span
+                        >裁判和球员可以佩戴眼镜或太阳镜，但必须安全，并且固定牢靠。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">4.10</span
+                        >裁判和球员可以佩戴运动监测设备、护膝护踝等医疗支撑装备；但这些物品是否危险，由赛事管理方最终判断。
+                    </div>
+                </section>
+
+                <section id="rule-5">
+                    <h2>Rule 5 队伍组成</h2>
+                    <div class="rule">
+                        <span class="rule-id">5.1</span>每队最多 14
+                        名球员，其中任意时刻最多 6 名球员在场上。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>一旦发现违规，判给非违规方
+                        penalty。罚球位置为半场线上对方换人区向场内 7
+                        米处，或球所在位置；二者取对非违规方更有利的位置。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">5.2</span>每队场上至少要有 4
+                        名球员，比赛才可以开始或继续；加时程序中除外。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">5.3</span>如果一队场上球员少于 4
+                        人，比赛应被终止，非违规方判为胜方。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">5.3.1</span>球员被送入 Sin Bin
+                        Area 的情况，不适用 5.3。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">5.4</span
+                        >混合性别比赛中，场上男性球员最多 3 人；场上至少要有 1
+                        名男性球员和 1 名女性球员。
+                    </div>
+                </section>
+
+                <section id="rule-6">
+                    <h2>Rule 6 教练与队伍官员</h2>
+                    <div class="rule">
+                        <span class="rule-id">6.1</span
+                        >队伍教练和队伍官员可以被允许进入外围安全区，但比赛期间必须待在换人区，或待在比赛场地端线方向的位置。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">6.2</span
+                        >队伍教练和队伍官员可以在上述两个位置之间移动，但必须迅速完成，不得拖延。若他们位于比赛场地端线方向，必须距离死球线至少
+                        5
+                        米，并且不得以语言或非语言方式指导任一队伍，也不得与裁判沟通。
+                    </div>
+                </section>
+
+                <section id="rule-7">
+                    <h2>Rule 7 开始与重新开始比赛</h2>
+                    <div class="rule">
+                        <span class="rule-id">7.1</span
+                        >双方队长在裁判面前掷硬币。猜中的队长可以选择本队上半场进攻方向、全场使用的换人区（包括加时），以及哪一队先持有球权开始比赛。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">7.2</span
+                        >裁判示意比赛开始后，进攻方一名球员在中场执行
+                        Tap，比赛开始。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">7.3</span
+                        >中场休息后双方交换进攻方向；上半场没有先控球的一队，用
+                        Tap 重新开始下半场。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">7.4</span
+                        >一方达阵后，由被达阵的一方以 Tap 重新开始比赛。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">7.5</span>Tap
+                        不得在进攻方所有球员都在位前执行。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>要求执行 Tap 的球员回到
+                        Mark，重新执行 Tap。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">7.6</span>Tap 不得在至少 4
+                        名防守球员处于在位前执行，除非裁判指示可以执行。若防守方场上人数少于
+                        4 人，所有防守球员都必须先处于在位，除非裁判另有指示。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>要求执行 Tap 的球员回到
+                        Mark，重新执行 Tap。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">7.7</span>用于开始或重新开始比赛的
+                        Tap 必须及时执行，不得拖延。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>判给非违规方 Penalty，Mark
+                        在中场。
+                    </div>
+                </section>
+
+                <section id="rule-8">
+                    <h2>Rule 8 比赛时长</h2>
+                    <div class="rule">
+                        <span class="rule-id">8.1</span>标准比赛时长为 40
+                        分钟，分为两个 20 分钟半场，中间设中场休息。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">8.1.1</span
+                        >比赛中因伤不停止比赛计时。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">8.2</span
+                        >地方赛事或锦标赛规程可以调整比赛时长。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">8.3</span
+                        >比赛时间到后，比赛继续进行，直到下一次 Touch
+                        或死球；随后裁判示意比赛结束。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">8.3.1</span
+                        >如果在这一段“时间已到但尚未结束”的期间判出 Penalty，该
+                        Penalty 必须执行。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">8.4</span>除 24.1.6
+                        所述情形外，比赛若因其他任何原因被终止，比赛结果由 NTA
+                        或 NTA 认可的赛事组织方自行决定。
+                    </div>
+                </section>
+
+                <section id="rule-9">
+                    <h2>Rule 9 球权</h2>
+                    <div class="rule">
+                        <span class="rule-id">9.1</span
+                        >控球队在球权转换前最多享有 6 次 Touch。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">9.2</span
+                        >如果因抢断造成球权转换，新控球队的第一次 Touch 记为 0
+                        Touch。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">9.3</span>第六次 Touch
+                        后，或因其他方式失去球权后，球必须及时交回 Mark。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong
+                        >故意拖延球权交换，判给非违规方 Penalty；Mark
+                        在球权转换的 Mark 前方 10 米。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">9.4</span
+                        >比赛中发生掉球，则球权转换。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>球权转换的 Mark
+                        是球第一次触地的位置。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">9.5</span>如果球仍由 Half
+                        控制时在达阵区触地，Half 所在队失去球权。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>在最近的 7 米线位置以
+                        Rollball 重新开始。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">9.6</span
+                        >球员没有控制住球，即使是为了重新控制球而意外让球向前碰到任何其他球员，也判球权转换。
+                    </div>
+                </section>
+
+                <section id="rule-10">
+                    <h2>Rule 10 Touch</h2>
+                    <div class="rule">
+                        <span class="rule-id">10.1</span>Touch
+                        可以由防守球员做出，也可以由持球人做出。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">10.2</span
+                        >没有实际接触时，防守球员不得声称已经 Touch。若球员声称
+                        Touch，而裁判不确定是否真的接触，则该 Touch 计入。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>若防守球员虚假声称
+                        Touch，判给进攻方 Penalty，Mark 在违规点；违规球员进入
+                        Sin Bin。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">10.3</span
+                        >进攻方和防守方球员都只能使用完成 Touch
+                        所需的最小力量；Touch
+                        的方式不得给球员安全造成不必要风险。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>判给非违规方 Penalty，Mark
+                        在违规点。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">10.4</span>Touch
+                        过程中，若球被意外从持球人手中碰落，该 Touch
+                        计入，进攻方保留球权。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">10.5</span>防守球员不得在 Touch
+                        过程中故意把球从持球人手中打掉。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>判给进攻方 Penalty，Mark
+                        在违规点。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">10.6</span>Touch
+                        已经发生后，持球人不得传球或以其他方式交出球。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>判给防守方 Penalty，Mark
+                        在违规点；若违规发生在达阵区，则 Mark 在最近的 7
+                        米线位置。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">10.7</span>Half
+                        可以传球或持球跑动，但 Half 持球时不能被 Touch。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>球权转换，Mark 在 Touch
+                        点；若违规发生在达阵区，则 Mark 在最近的 7 米线位置。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">10.8</span
+                        >如果在达阵区内，持球人在球落地达阵前被
+                        Touch，且不是第六次 Touch、持球人也不是
+                        Half，则持球人在距本队进攻达阵线 7 米处执行 Rollball。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">10.9</span
+                        >如果持球人在本方防守达阵线之上或之后被 Touch，该 Touch
+                        计入；裁判在接触点向前 7 米处设定 Mark 后，由持球方执行
+                        Rollball。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">10.10</span>如果持球人故意去 Touch
+                        一个正在尽力后退并保持不参与防守的越位防守球员，该 Touch
+                        计入。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">10.11</span>如果持球人正在
+                        努力试图控制球时被 Touch，且之后仍由进攻方控制球，该
+                        Touch 计入。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">10.12</span>持球人被 Touch
+                        后才触及边线、场地标志物或场外地面，该 Touch
+                        计入；比赛在 Touch 发生的 Mark 以 Rollball 继续。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">10.13</span>防守球员进入本方防守
+                        七米线后，防守方必须以合理速度向前移动，直到 Touch
+                        即将发生或已经发生。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>判给进攻方 Penalty，Mark
+                        在违规点。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">10.14</span
+                        >持球人进入防守方七米线后，防守方没有义务继续向前，但在
+                        Touch 即将发生或已经发生前，不能朝本方达阵线后退。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>判给进攻方 Penalty，Mark
+                        在与违规点同线的 7 米线位置。
+                    </div>
+                </section>
+
+                <section id="rule-11">
+                    <h2>Rule 11 传球</h2>
+                    <div class="rule">
+                        <span class="rule-id">11.1</span
+                        >持球人不得用踢、传、拨、拍、抛、递或其他方式，把球向前送给另一名球员；无论是否故意都不允许。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>除非适用
+                        进攻有利原则，判给防守方 Penalty，Mark
+                        在球被向前送出的位置。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">11.2</span
+                        >持球人不得故意把球向前越过对方球员，再由自己重新取得球权。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>判给防守方 Penalty，Mark
+                        在球被向前送出的位置。
+                    </div>
+                </section>
+
+                <section id="rule-12">
+                    <h2>Rule 12 拍掉</h2>
+                    <div class="rule">
+                        <span class="rule-id">12.1</span
+                        >防守球员故意触碰空中的球，且球落地，进攻方保留球权，Touch
+                        Count 重置为 0。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">12.2</span
+                        >防守球员故意触碰空中的球，球未落地并被进攻方接回，比赛继续，下一次
+                        Touch 记为 0 Touch。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">12.3</span
+                        >防守球员故意触碰空中的球并使球向前，进攻球员试图重新取得球权时掉球，进攻方保留球权，Touch
+                        Count 重置为 0。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">12.4</span
+                        >防守球员故意触碰空中的球，使球朝防守方死球线方向移动；进攻球员试图重新取得球权时掉球，判球权转换。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">12.5</span
+                        >防守球员无意触碰空中的球，且球落地，判球权转换。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">12.6</span
+                        >防守球员无意触碰空中的球，且球被进攻方接回，比赛和
+                        Touch Count 继续。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">12.7</span
+                        >进攻球员不得故意把球传向防守球员，以寻求反弹或重置
+                        Touch Count。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>判给防守方 Penalty，Mark
+                        在传球点。
+                    </div>
+                </section>
+
+                <section id="rule-13">
+                    <h2>Rule 13 Rollball</h2>
+                    <div class="rule">
+                        <span class="rule-id">13.1</span>进攻球员执行 Rollball
+                        时，应站在 Mark
+                        上，面向对方达阵线，并试图使身体与边线平行，以可控方式把球放在两脚之间，并完成以下任一动作：向前跨过球；或把球从两脚间向后滚动不超过
+                        1 米；或用一只脚从球上方越过。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong
+                        >球权转换，防守方在违规点获得球权。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">13.2</span>球员必须在 Mark 上执行
+                        Rollball。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>判给防守方 Penalty，Mark
+                        在违规点。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">13.3</span>球员不得自愿放球。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>判给防守方 Penalty，Mark
+                        在违规点。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">13.4</span>球员不得拖延执行
+                        Rollball。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>判给防守方 Penalty，Mark
+                        在违规点。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">13.5</span
+                        >只有在以下情形中，球员可以在 Mark 上执行
+                        Rollball：Touch 已发生；第六次 Touch
+                        后球权转换；掉球或传球后球落地导致球权转换；进攻方在
+                        Penalty、Tap 或 Rollball 中违规导致球权转换；Half 被
+                        Touch 或 Half 把球放在或越过 Try Line 后球权转换；用
+                        Rollball 代替 Penalty Tap；或裁判指示执行 Rollball。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">13.6</span>以下情形中，Rollball
+                        应在场内 7 米处执行：持球人在未被 Touch
+                        前触及边线或场外地面导致球权转换；或无人控制的球触及边线或场外地面。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">13.7</span>球员不得用 Tap 代替
+                        Rollball。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>违规队必须回到 Mark 执行
+                        Rollball。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">13.8</span>除执行 Rollball
+                        的球员外，另一名进攻球员可以在 Rollball
+                        处捡球，并且必须及时捡球；该球员即为 Half。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">13.9</span>Half
+                        在捡起球前，可以先用脚停球。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">13.10</span>一旦 Half
+                        把球传给另一名球员，该球员不再是 Half。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">13.11</span>防守球员不得干扰
+                        Rollball 的执行，也不得干扰 Half。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>判给进攻方 Penalty，Mark
+                        在违规点正前方 10 米处。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">13.12</span>除非裁判指示，或符合
+                        13.12.1，防守方球员不得在 Half
+                        接触球前从在位位置向前移动。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">13.12.1</span>如果 Half 不在
+                        Rollball 一米范围内，处于在位的防守球员可以在执行
+                        Rollball 的球员放开球后向前移动。若 Half
+                        不在位而防守球员向前并触到球，判球权转换。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">13.13</span>进攻球员执行 Rollball
+                        的过程中触及边线或场外地面，判球权转换；新的 Rollball
+                        在场内 7 米处执行。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">13.14</span>如果 Touch
+                        发生在死球线与 7 米线之间，进攻方可以在与 Touch 点同线的
+                        7 米线位置执行 Rollball。
+                    </div>
+                </section>
+
+                <section id="rule-14">
+                    <h2>Rule 14 达阵</h2>
+                    <div class="rule">
+                        <span class="rule-id">14.1</span>一次达阵计 1 分。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">14.2</span>除 Half
+                        外的进攻球员，在被 Touch
+                        前把球放在或越过达阵线，即判达阵。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">14.3</span
+                        >试图达阵时，球员必须先控制球，再把球放在或越过达阵线。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">14.4</span
+                        >球员试图达阵时，如果把球放在达阵线前并释放，需以
+                        Rollball 重新开始，且计一次
+                        Touch。若球员没有把球从手中释放，比赛继续，不计 Touch。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">14.5</span
+                        >比赛结束时，达阵数更多的一队为胜方。若双方都未达阵，或达阵数相同，比赛为平局。
+                    </div>
+                </section>
+
+                <section id="rule-15">
+                    <h2>Rule 15 越位</h2>
+                    <div class="rule">
+                        <span class="rule-id">15.1</span>Rollball
+                        时，所有防守球员必须退到距 Mark 7
+                        米处，或退到本方达阵线，具体以裁判指示为准。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>判给进攻方 Penalty，Mark
+                        在违规点，或在违规点正前方的 7 米线位置。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">15.2</span>Tap
+                        时，所有防守球员必须从 Mark 退 10
+                        米，或退到本方达阵线，具体以裁判指示为准。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>判给进攻方 Penalty，Mark
+                        在违规点，或在违规点正前方的 10 米线位置。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">15.3</span>Rollball 或 Tap
+                        时，防守球员不得不合理地退到底线后方过远位置。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>判给进攻方 Penalty，Mark
+                        在违规点，或在违规点正前方的 7 米线位置。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">15.4</span>当 Rollball
+                        发生在防守方七米线内，或 Penalty Tap
+                        发生在距底线10米以内，所有防守球员必须双脚在本方底线，且身体其他部位不得接触底线前方地面。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>判给进攻方 Penalty，Mark
+                        在违规点正前方的 7 米线位置。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">15.5</span>防守球员做出 Touch
+                        后，必须按裁判指示退够 7
+                        米或退到本方底线，并且不得干扰进攻方。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>判给进攻方 Penalty，Mark
+                        在违规点前方 10 米；如果违规发生在防守方底线上，则 Mark
+                        在 7 米线。
+                    </div>
+                </section>
+
+                <section id="rule-16">
+                    <h2>Rule 16 阻挡</h2>
+                    <div class="rule">
+                        <span class="rule-id">16.1</span
+                        >持球人不得为了躲避即将发生的
+                        Touch，跑到或移动到其他进攻球员或裁判身后。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>判给非违规方 Penalty，Mark
+                        在违规点。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">16.2</span
+                        >持球人不得以任何方式抓住或阻碍防守球员。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>判给非违规方 Penalty，Mark
+                        在违规点。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">16.3</span
+                        >支援持球人的进攻球员可以为取得有利位置而移动，但不得抓、抱、推或故意干扰正在试图做
+                        Touch 的防守球员。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>判给非违规方 Penalty，Mark
+                        在违规点；若违规发生在达阵区，则 Mark 在 7 米线。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">16.4</span
+                        >防守方球员不得阻挡或干扰进攻球员。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>判给非违规方 Penalty，Mark
+                        在违规点；若违规发生在达阵区，则 Mark 在 7 米线。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">16.5</span
+                        >若支援进攻球员造成明显但非故意或意外的阻挡，而持球人停止移动以允许防守方完成
+                        Touch，该 Touch 计入。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">16.6</span
+                        >若裁判对进攻或防守球员造成阻挡，包括球接触裁判，比赛应暂停，并在干扰发生的
+                        Mark 以 Rollball 重新开始；Touch Count 不变。
+                    </div>
+                </section>
+
+                <section id="rule-17">
+                    <h2>Rule 17 换人</h2>
+                    <div class="rule">
+                        <span class="rule-id">17.1</span>球员可以随时换人。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">17.2</span>球员换人次数不限。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">17.3</span
+                        >换下的球员在比赛期间必须留在本队换人区。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">17.4</span
+                        >只有换下球员已经进入换人区后，换上才能进行。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">17.5</span
+                        >离场或进场球员不得妨碍或阻挡比赛。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>判给非违规方 Penalty，Mark
+                        在违规点。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">17.6</span
+                        >进场球员必须先处于在位位置，才能参与比赛。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>判给非违规方 Penalty，Mark
+                        在违规点。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">17.7</span
+                        >发生抢断或破线后，在下一次 Touch 或死球前，不允许换人。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理 A：</strong
+                        >若球员进场并阻止了一次达阵，判 Penalty
+                        Try，且违规球员进入 Sin Bin。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理 B：</strong
+                        >若球员进场但没有阻止达阵，违规球员进入 Sin Bin。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">17.8</span
+                        >达阵后，球员可以自由换人，不必等待离场球员先进入换人区；但必须在重新开始比赛的
+                        Tap 执行前完成。
+                    </div>
+                </section>
+
+                <section id="rule-18">
+                    <h2>Rule 18 Penalty</h2>
+                    <div class="rule">
+                        <span class="rule-id">18.1</span>Tap 必须按 Tap
+                        的定义执行。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>裁判要求违规队回到
+                        Mark，重新执行 Tap。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">18.2</span>违规发生在两条 7
+                        米线之间时，除非裁判另有指示，Penalty Tap 的 Mark
+                        在违规点。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">18.3</span
+                        >违规发生在七米线内时，Tap 必须在最近的 7 米线执行。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">18.4</span
+                        >违规发生在比赛场地外或达阵区内时，Mark 为距边线 7
+                        米的场内位置、或违规点正前方最近的 7
+                        米线位置，或裁判指示的位置。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">18.5</span>Penalty Tap
+                        执行前，裁判必须先指出 Mark。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">18.6</span>裁判指出 Mark
+                        后，Penalty Tap 必须及时执行。
+                    </div>
+                    <div class="ruling">
+                        <strong>判罚处理：</strong>判给非违规方 Penalty，Mark
+                        在违规点。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">18.7</span>球员可以用 Rollball
+                        代替 Penalty Tap；捡球球员不会因此成为 Half。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">18.8</span
+                        >防守方在一次球权中进入本方七米线后第三次被判
+                        Penalty，最后一次违规的球员去死球线后罚站，直到该球权结束。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">18.9</span
+                        >如果球员、队伍官员或观众的行为被裁判认定违反规则或比赛精神，并且明确阻止进攻方完成达阵，判
+                        Penalty Try。
+                    </div>
+                </section>
+
+                <section id="rule-19">
+                    <h2>Rule 19 进攻有利原则</h2>
+                    <div class="rule">
+                        <span class="rule-id">19.1</span>防守球员在 Tap 或
+                        Rollball
+                        时越位，并试图干扰比赛，裁判应根据哪种处理对进攻方更有利，选择允许
+                        PLAY ON 或判 Penalty。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">19.2</span>如果进攻方在 PLAY ON
+                        的过程中随后发生犯规，应回到最初的犯规作出判罚。
+                    </div>
+                </section>
+
+                <section id="rule-20">
+                    <h2>Rule 20 Misconduct</h2>
+                    <div class="rule">
+                        <span class="rule-id">20.1</span>可能导致
+                        Penalty、Forced Interchange、Sin Bin 或 Dismissal 的
+                        Misconduct
+                        包括：持续或反复违反规则；辱骂其他球员、裁判、观众或其他比赛官员；争议裁判或其他比赛官员的判罚；做
+                        Touch
+                        时使用超过必要程度的身体力量；缺乏体育精神；绊、击打或以其他方式攻击球员、裁判、观众或其他比赛官员；以及其他违反比赛精神的行为。
+                    </div>
+                </section>
+
+                <section id="rule-21">
+                    <h2>Rule 21 强制换人</h2>
+                    <div class="rule">
+                        <span class="rule-id">21.1</span
+                        >如果裁判认为某次犯规后有必要执行强制换人，裁判应停止比赛，要求把球放在
+                        Mark，告知违规球员被换下的原因，指示该球员回到换人区，做出相应手势，并判给非违规方
+                        Penalty。
+                    </div>
+                </section>
+
+                <section id="rule-22">
+                    <h2>Rule 22 Sin Bin</h2>
+                    <div class="rule">
+                        <span class="rule-id">22.1</span>场上裁判负责示意 Sin
+                        Bin 时间的开始和结束。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">22.2</span>被送入 Sin Bin
+                        的球员必须站在对方进攻端的 Sin Bin
+                        Area，且与本队换人区同侧。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">22.3</span>被送入 Sin Bin
+                        的球员，在重新进场前必须先回到本队换人区。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">22.4</span>任何导致 Touch Count
+                        重置的行为，都视为同一次球权继续进行。为避免误解，防守球员把球拍掉或被判
+                        Penalty，并不表示该球权已经完成，而是该球权继续。
+                    </div>
+                </section>
+
+                <section id="rule-23">
+                    <h2>Rule 23 Dismissal</h2>
+                    <div class="rule">
+                        <span class="rule-id">23.1</span>因 Misconduct 被
+                        Dismissal
+                        的球员或官员，不得再参与本场比赛，并且必须离开比赛场地，在比赛剩余时间内留在比赛场地外。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">23.2</span>被 Dismissal
+                        的球员或官员不能被替换；根据 NTA
+                        纪律规定，该球员自动停赛两场。
+                    </div>
+                </section>
+
+                <section id="rule-24">
+                    <h2>Rule 24 加时</h2>
+                    <div class="rule">
+                        <span class="rule-id">24.1</span
+                        >平局比赛需要决出胜方时，使用以下加时程序。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">24.1.1</span>每队把场上人数减少到
+                        4 人，并在 60
+                        秒内就位，从中场重新开始；双方防守方向与比赛结束时相同。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">24.1.2</span
+                        >加时由本场比赛开始时没有先持有球权的队伍，在中场执行
+                        Tap 开始。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">24.1.3</span>加时先进行 2 分钟。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">24.1.4</span>2
+                        分钟加时结束后，如果一队领先，该队为胜方，比赛结束。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">24.1.5</span>2
+                        分钟结束仍无人领先时，给出信号；比赛在下一次 Touch
+                        或死球时暂停。随后每队再从场上移除 1 名球员。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">24.1.6</span
+                        >球员离场后，比赛立即从暂停地点继续。原控球队在原 Touch
+                        Count 下保留球权；若暂停点本身因犯规或第六次 Touch
+                        导致球权转换，则按该球权转换继续。之后比赛持续到出现达阵。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">24.1.7</span>加时期间不停止计时；2
+                        分钟节点时，时钟也不停止。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">24.1.8</span
+                        >加时期间允许换人，按正常换人规则执行。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">24.2</span
+                        >混合性别队伍在加时期间，场上男性球员不得超过 2 人。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">24.2.1</span
+                        >如果加时开始时有男性球员仍在 Sin
+                        Bin，违规队场上男性球员不得超过 1 人。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">24.2.2</span>如果男性球员已经被
+                        Dismissal，违规队整个加时期间场上男性球员不得超过 1 人。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">24.3</span
+                        >加时开始时，如果某队有球员仍在 Sin Bin
+                        且尚未完成所需时间，该队以比对方少 1
+                        人的场上人数开始加时，并持续少 1 人，直到该 Sin Bin
+                        时间完成。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">24.4</span
+                        >加时开始时，如果某队已有球员被
+                        Dismissal，该队在整个加时期间都比对方少 1 名场上球员。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">24.5</span>为避免误解，24.3 和
+                        24.4 的意思是：非违规队在加时期间保持场上人数优势。
+                    </div>
+                </section>
+
+                <section id="rule-25">
+                    <h2>Rule 25 比赛官员</h2>
+                    <div class="rule">
+                        <span class="rule-id">25.1</span>比赛时长内，Perimeter
+                        内所有比赛相关事项由裁判最终判断；裁判对球员、教练和官员有管辖权，并负责以下事项：赛前检查
+                        Field of Play、Line Markings 和
+                        Markers，确保参与者安全；根据规则执裁；采取必要处罚以控制比赛；判达阵并记录比分变化；在每次球权中记录
+                        Touch Count；对 Infringement 判
+                        Penalty；向相关赛事管理方报告 Sin Bin、Dismissal
+                        以及比赛中参与者受伤情况。
+                    </div>
+                    <div class="rule">
+                        <span class="rule-id">25.2</span
+                        >只有队长可以直接向裁判请求解释判罚。队长只能在比赛暂停期间，或在裁判允许时接近裁判。
+                    </div>
+                </section>
+            </article>
+        </main>
+    </body>
+</html>
